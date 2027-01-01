@@ -11,7 +11,17 @@ public class EncapsulatedShooter {
      * Sets the target voltage for the shooter, clamping to [-12.0, 12.0] V.
      */
     public void setVoltage(double requestedVoltage) {
+        if (requestedVoltage > MAX_VOLTAGE) {
+            currentVoltage = 12.0;
+        } else if (requestedVoltage < -1*MAX_VOLTAGE) {
+            currentVoltage = -12.0;
+        } else {
+            currentVoltage = requestedVoltage;
+        }
         // Finish method
+    }
+    public double getVoltage() {
+        return currentVoltage;
     }
     
     // create method "getVoltage" that returns currentVoltage

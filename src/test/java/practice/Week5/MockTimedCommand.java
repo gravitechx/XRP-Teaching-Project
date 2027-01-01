@@ -13,25 +13,36 @@ public class MockTimedCommand extends Command {
      * wasEnded (false)
      * endInterruptedValue (false)
      */
+    boolean wasInitialized = false;
+    int executeCount = 0;
+    boolean wasEnded = false;
+    boolean endInterruptedValue = false;
     @Override
     public void initialize() {
+        wasInitialized = true;
         // set wasInitialized to true
     }
 
     @Override
     public void execute() {
         // add 1 to executeCount
+        executeCount = executeCount + 1;
     }
     // TODO Uncomment method
     // return if executeCount is greater or equal to 5
-    // @Override
-    // public boolean isFinished() {
-
-    // }
+    @Override
+    public boolean isFinished() {
+        if (executeCount >= 5) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     @Override
     public void end(boolean interrupted) {
-        // set wasEnded to true
+        wasEnded = true;
         // set endInterruptedValue to interrupted paramater
+        endInterruptedValue = interrupted;
     }
 }
